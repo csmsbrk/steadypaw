@@ -4,11 +4,13 @@ Everything the Kaggle Writeup form asks for, ready to paste or upload.
 
 ## Title
 
-SteadyPaw
+SteadyPaw: Monthly Care for Long-Waiting Rescue Animals
+
+Kaggle needs at least 10 characters, so "SteadyPaw" alone is one too short.
 
 ## Subtitle
 
-A monthly care fund for the rescue animals likely to wait longest, with a coach that helps rescuers write better appeals.
+A shared fund that puts animals likely to wait longest first, and a coach that helps rescuers write better appeals.
 
 Shorter version, if the form cuts it off: **Monthly care for rescue animals likely to wait longest**
 

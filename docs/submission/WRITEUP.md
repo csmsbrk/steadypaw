@@ -1,6 +1,6 @@
-# SteadyPaw
+# SteadyPaw: Monthly Care for Long-Waiting Rescue Animals
 
-**A monthly care fund for the rescue animals likely to wait longest, with a coach that helps rescuers write better appeals.**
+**A shared fund that puts animals likely to wait longest first, and a coach that helps rescuers write better appeals.**
 
 [Live demo](https://steadypaw-2d2.pages.dev) | [Notebook](TODO) | [Code](https://github.com/csmsbrk/steadypaw) | [Video](TODO)
 
