@@ -103,3 +103,4 @@ table { width: 100%; border-collapse: collapse; background: var(--card); } th, t
   .month { grid-template-columns: repeat(6, 8px); gap: 3px; } .month i { width: 8px; height: 8px; } .dots { gap: .8rem; }
   .rows > li { grid-template-columns: minmax(0, 1fr); } .rows .pet { width: 72px; } .money a { margin-left: 0; } nav { order: 3; flex-basis: 100%; } .role { margin-left: auto; } .equation i { display: none; } .equation { display: grid; }
 }
+.bot-check { position: fixed; inset: auto 0 1rem; display: grid; justify-content: center; z-index: 3; }

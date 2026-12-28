@@ -50,6 +50,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer>
         <p>SteadyPaw is an entry in the PetFinder.my AI Fur Good hackathon. It isn't an official PetFinder.my service.</p>
         <p>The models were trained on pet listings from PetFinder.my and headline tests from the Upworthy Research Archive (CC BY 4.0). They estimate waiting time and clicks. They don't predict donations.</p>
+        <p>Cloudflare Turnstile checks that new visitors aren't bots.</p>
       </footer>
     </SessionProvider>
   );

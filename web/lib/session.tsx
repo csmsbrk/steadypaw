@@ -2,6 +2,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { Database } from "./database.types";
+import { botCheck } from "./turnstile";
 
 export type Role = Database["public"]["Enums"]["member_role"];
 export type Db = SupabaseClient<Database>;
@@ -29,7 +30,7 @@ async function start() {
   const db = getClient();
   const { data } = await db.auth.getSession();
   const signIn = async () => {
-    const { error } = await db.auth.signInAnonymously();
+    const { error } = await db.auth.signInAnonymously({ options: { captchaToken: await botCheck() } });
     if (error) throw error;
   };
   if (data.session) {
@@ -79,10 +80,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setState((s) => ({ ...s, role }));
   }, [state.db, state.fund]);
 
-  const value = useMemo(
-    () => ({ ...state, switching, switchRole, retry: () => { setState((s) => ({ ...s, error: null })); setAttempt((n) => n + 1); } }),
-    [state, switching, switchRole],
-  );
+  const retry = useCallback(() => {
+    setState((s) => ({ ...s, error: null }));
+    setAttempt((n) => n + 1);
+  }, []);
+  const value = useMemo(() => ({ ...state, switching, switchRole, retry }), [state, switching, switchRole, retry]);
   return <Context value={value}>{children}</Context>;
 }
 
@@ -94,12 +96,13 @@ export function useSession() {
 
 export function message(e: unknown): string {
   const text = e && typeof e === "object" && "message" in e ? String(e.message) : "Something went wrong.";
+  if (/captcha/i.test(text)) return "The bot check didn't pass. Try again.";
   return /fetch|network/i.test(text) ? "We can't reach the server. Check your connection and try again." : text;
 }
 
 /** Loads something once the session is ready, and again whenever `reload` is called or the role changes. */
 export function useLoad<T>(load: (db: Db, fund: string) => Promise<T>, key = "") {
-  const { db, fund, role, error: sessionError } = useSession();
+  const { db, fund, role, error: sessionError, retry } = useSession();
   const [state, setState] = useState<{ data: T | null; error: string | null }>({ data: null, error: null });
   const [count, setCount] = useState(0);
   useEffect(() => {
@@ -113,7 +116,7 @@ export function useLoad<T>(load: (db: Db, fund: string) => Promise<T>, key = "")
     // `load` is written inline by each page; `key` says when its inputs change.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db, fund, role, key, count]);
-  return { ...state, error: sessionError ?? state.error, reload: useCallback(() => setCount((n) => n + 1), []) };
+  return { ...state, error: sessionError ?? state.error, reload: useCallback(() => (sessionError ? retry() : setCount((n) => n + 1)), [sessionError, retry]) };
 }
 
 /** Returns the data or throws the error, so pages can await several queries plainly. */

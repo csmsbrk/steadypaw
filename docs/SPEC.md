@@ -29,7 +29,7 @@ Donor recommendations, photo scoring as a feature, a general campaign marketplac
 
 - Sign-in for real people
 - Repeat charges: a regular gift records its first payment and the next date only
-- A bot check on demo sign-in, and entering a correction from the operator screen
+- Entering a correction from the operator screen
 - The friends test
 
 ## Dates

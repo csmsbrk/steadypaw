@@ -134,5 +134,27 @@ test("the site says so when the server can't be reached", async ({ page }) => {
   await page.route(/\/(auth|rest)\/v1\//, (r) => r.abort());
   await page.goto("/");
   await expect(page.getByRole("alert").filter({ hasText: "We can't reach the server" })).toBeVisible({ timeout: 20_000 });
-  await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  await page.unroute(/\/(auth|rest)\/v1\//);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bruno has waited 402 days");
+});
+
+test("a new visitor passes the bot check, and a returning one skips it", async ({ page }) => {
+  const tokens: unknown[] = [];
+  page.on("request", (r) => { if (r.url().includes("/auth/v1/signup")) tokens.push(r.postDataJSON()?.gotrue_meta_security?.captcha_token); });
+  await page.goto("/");
+  await expect(page.getByLabel("View as")).toBeEnabled();
+  expect(tokens).toEqual([expect.stringMatching(/.{10,}/)]);
+  await page.reload();
+  await expect(page.getByLabel("View as")).toBeEnabled();
+  expect(tokens).toHaveLength(1);
+});
+
+test("the site says so when the bot check can't load", async ({ page }) => {
+  await page.route(/challenges\.cloudflare\.com/, (r) => r.abort());
+  await page.goto("/");
+  await expect(page.getByRole("alert").filter({ hasText: "The bot check couldn't load" })).toBeVisible();
+  await page.unroute(/challenges\.cloudflare\.com/);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByLabel("View as")).toBeEnabled();
 });
