@@ -38,6 +38,10 @@ Upload in this order. The animals, people and payments shown are made up.
 | `07-coach-results.png` | On unseen headline tests with a clear winner, the coach picked the better one 73% of the time. |
 | `08-wait-results.png` | 64% of the animals the model ranked highest really did wait over 100 days. |
 
+## Content
+
+Paste all of [WRITEUP.md](WRITEUP.md). The notebook, video and code links go in their own fields.
+
 ## Tags
 
 Animals, Crowdfunding (both are on the competition page). If the picker offers them, add: NLP, Tabular, Classification, Ranking.
@@ -60,6 +64,6 @@ Animals, Crowdfunding (both are on the competition page). If the picker offers t
 - [ ] Notebook run on Kaggle and public
 - [ ] Repository public
 - [ ] Video on YouTube
-- [ ] Writeup ([draft](WRITEUP.md)), up to 1,500 words, with every TODO filled in, covering: who pays and how money reaches rescuers, what is simulated, how the models were tested, and cost per 1,000 users against expected funds
+- [ ] Writeup ([draft](WRITEUP.md)), up to 1,500 words, updated with the friends test result, covering: who pays and how money reaches rescuers, what is simulated, how the models were tested, and cost per 1,000 users against expected funds
 - [ ] Live demo checked on a real phone
 - [ ] Submitted before 28 February 2027, 11:59 PM UTC
