@@ -42,7 +42,7 @@ test("a custom amount is checked", async ({ page }) => {
 });
 
 test("the coach ranks with the full model, matching training, and works without the database", async ({ page }) => {
-  await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
+  await page.route(/\/(auth|rest)\/v1\//, (r) => r.abort());
   await page.goto("/coach/");
   await page.getByRole("button", { name: "Compare versions" }).click();
   await expect(page.getByText("Write something here first.")).toHaveCount(2);
@@ -119,7 +119,7 @@ test("a rescuer adds an animal, and other roles' screens stay closed", async ({ 
 });
 
 test("the site says so when the server can't be reached", async ({ page }) => {
-  await page.route("**/127.0.0.1:54321/**", (r) => r.abort());
+  await page.route(/\/(auth|rest)\/v1\//, (r) => r.abort());
   await page.goto("/");
   await expect(page.getByRole("alert").filter({ hasText: "We can't reach the server" })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
