@@ -9,4 +9,6 @@
 - The funding ranking must not use anything a rescuer can game: photo count, video count, text or listing count.
 - Embed one text at a time. The quantised model gives different answers in batches, and the browser scores singly.
 - Label synthetic data and simulated payments wherever they appear.
+- Money is whole sen. The ledger is append-only. Every write goes through a database function that checks the role, with a test for each role.
+- `web/lib/style.ts` must match `ml/steadypaw/appeal_features.py`, and `private.wait_risk` must match `score_export`. The parity tests check both.
 - Plain English, NZ/British spelling.

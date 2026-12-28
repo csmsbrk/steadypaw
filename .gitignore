@@ -12,3 +12,10 @@ __pycache__/
 node_modules/
 .next/
 out/
+web/public/models/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+supabase/.temp/
+supabase/.branches/

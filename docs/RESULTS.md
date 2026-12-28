@@ -15,6 +15,10 @@ Both models pass the marks set in [PASS_MARKS.md](PASS_MARKS.md). Neither predic
 - Across all pairs, including near-ties, it is right 61.8% of the time.
 - Animal headlines: 74.2% (68.2 to 80.1), from 87 groups. Giving or helping headlines: 75.1% (71.2 to 79.0), from 251 groups.
 
+**"Too close to call".** The coach names a clear winner only when the top two scores are at least 0.2 apart. That line comes from out-of-fold training stories, not the holdout: it is the first gap at which the higher score really did better in at least two of three pairs. Below it, the coach suggests testing both.
+
+**Same answer in the browser.** All 9,067 holdout headlines were scored in Chromium and compared with the training code. The words were split identically every time, and scores correlate at 0.9996. The two put a pair in a different order 1.1% of the time, only ever when the scores were within 0.05. This compared the two programs and did not score accuracy again. Phones have not been checked yet.
+
 Limits:
 
 - It learned from US news headlines from 2013 to 2015. Clicks on news are not donations to rescues.
@@ -46,5 +50,7 @@ Where it is wrong:
 | No photo | 341 | 62.5% | 29.1% |
 
 It underrates animals from one-off rescuers and overrates those from large ones. Listing count would fix this, but a rescuer could game it by splitting accounts. The 10% cap per rescuer limits the effect, and operators should know about it.
+
+**Same answer in the database.** The SQL version matches the training code on 300 made-up animals to within 0.000000001.
 
 Other limits: one platform, historical listings, and an outcome that measures waiting, not need or cost.

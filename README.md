@@ -6,7 +6,35 @@ Entry for the Kaggle hackathon [PetFinder.my - AI Fur Good](https://www.kaggle.c
 
 ## Status
 
-Model stage. There is no website yet. Results are in [docs/RESULTS.md](docs/RESULTS.md), and the scope is in [docs/SPEC.md](docs/SPEC.md).
+The app works locally from start to finish and isn't hosted yet. Every animal, person and payment in it is made up. Results are in [docs/RESULTS.md](docs/RESULTS.md), and the scope is in [docs/SPEC.md](docs/SPEC.md).
+
+## Run the app
+
+You need Node 22 and Docker.
+
+```bash
+cd web && npm install
+```
+
+```bash
+cd web && npx supabase start --workdir ..
+```
+
+Copy `web/.env.example` to `web/.env.local` and add the publishable key that the last command printed.
+
+```bash
+cd web && npm run dev
+```
+
+Checks, with Supabase running:
+
+```bash
+cd web && npm run typecheck && npm test
+```
+
+```bash
+cd web && npm run build && npm run e2e
+```
 
 ## Reproduce the models
 
@@ -36,7 +64,11 @@ cd ml && ../.venv/bin/python -m steadypaw.train_appeal
 cd ml && ../.venv/bin/python -m steadypaw.train_longwait
 ```
 
-The download is about 3.2 GB, mostly photos, which are used only to find duplicates.
+```bash
+.venv/bin/python ml/scripts/make_model_migration.py
+```
+
+The last command writes the long-wait model into a database migration. The download is about 3.2 GB, mostly photos, which are used only to find duplicates.
 
 ## Credits
 

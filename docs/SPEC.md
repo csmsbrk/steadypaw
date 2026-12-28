@@ -18,10 +18,19 @@ Donor recommendations, photo scoring as a feature, a general campaign marketplac
 
 ## Architecture
 
-- Next.js and TypeScript, exported as static files on Cloudflare Pages.
-- Supabase for sign-in and data, with access rules in the database.
+- Next.js and TypeScript, exported as static files for Cloudflare Pages (`web/`).
+- Supabase for sign-in and data, with access rules in the database (`supabase/`). Nobody writes to a table directly. Every change goes through a database function that checks who is asking.
 - The appeal model runs in the browser.
-- The long-wait model runs on the server, as part of allocation. If the browser worked out the risk score, a rescuer could send a false one.
+- The long-wait model runs inside the database, whenever an animal is saved. If the browser worked out the risk score, a rescuer could send a false one. Only operators can see the score.
+- Every demo visitor gets a private fund of made-up data, so nobody can spoil it for anyone else. They can switch role, and the database then treats them as that role and nothing more.
+- Receipts are shrunk and redrawn in the browser, which removes location details, and stored in the database. Supabase Storage isn't needed.
+
+## Not built yet
+
+- Hosting, and sign-in for real people (the demo signs visitors in anonymously)
+- Repeat charges: a regular gift records its first payment and the next date only
+- A bot check on demo sign-in, and entering a correction from the operator screen
+- The friends test
 
 ## Dates
 

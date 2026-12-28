@@ -199,5 +199,70 @@
         0.1387
       ]
     }
+  },
+  "too_close_to_call": {
+    "clear_gap": 0.2,
+    "out_of_fold_training_pairs": [
+      {
+        "gap": 0.0,
+        "pairs": 12952,
+        "correct": 0.526
+      },
+      {
+        "gap": 0.05,
+        "pairs": 10812,
+        "correct": 0.567
+      },
+      {
+        "gap": 0.1,
+        "pairs": 8683,
+        "correct": 0.61
+      },
+      {
+        "gap": 0.15,
+        "pairs": 6603,
+        "correct": 0.649
+      },
+      {
+        "gap": 0.2,
+        "pairs": 4700,
+        "correct": 0.682
+      },
+      {
+        "gap": 0.25,
+        "pairs": 3280,
+        "correct": 0.716
+      },
+      {
+        "gap": 0.3,
+        "pairs": 2199,
+        "correct": 0.741
+      },
+      {
+        "gap": 0.35,
+        "pairs": 1331,
+        "correct": 0.807
+      },
+      {
+        "gap": 0.4,
+        "pairs": 834,
+        "correct": 0.812
+      },
+      {
+        "gap": 0.45,
+        "pairs": 471,
+        "correct": 0.841
+      },
+      {
+        "gap": 0.5,
+        "pairs": 243,
+        "correct": 0.868
+      },
+      {
+        "gap": 0.55,
+        "pairs": 133,
+        "correct": 0.842
+      }
+    ]
   }
 }

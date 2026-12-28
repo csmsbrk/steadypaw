@@ -11,7 +11,8 @@ from sklearn.linear_model import Ridge
 
 from . import appeal_data
 from .appeal_features import MAX_TOKENS, STYLE_NAMES, Embedder, read_lexicon, style
-from .evaluate import appeal_report, interval
+from .evaluate import appeal_report, clear_pairs, interval
+from .groups import group_folds
 from .paths import DATA, MODELS, RESULTS
 
 ALPHA = 3.0
@@ -25,6 +26,32 @@ def fit(x, d, rows):
     x = appeal_data.centre(x, d.grp, (d.clicks + 1).to_numpy(float))
     model = Ridge(alpha=ALPHA, fit_intercept=False).fit(x[rows], y[rows], sample_weight=w[rows] / w[rows].mean())
     return model.coef_
+
+
+def clear_gap(x, d, rows, target=2 / 3):
+    """How far apart two scores must be before the coach names a winner instead of saying "too close to call".
+
+    Uses out-of-fold scores on the training stories only. The answer is the smallest gap, in steps of 0.05, at which
+    pairs around that gap (not just beyond it) put the right headline first at least `target` of the time.
+    """
+    inside = np.flatnonzero(rows)
+    folds = group_folds(d.story[rows])
+    score = np.zeros(len(d))
+    for f in range(5):
+        learn = np.zeros(len(d), bool)
+        learn[inside[folds != f]] = True
+        held = inside[folds == f]
+        score[held] = x[held] @ fit(x, d, learn)
+    left, right, won, _ = clear_pairs(d[rows].reset_index(drop=True))
+    gap = score[inside][left] - score[inside][right]
+    correct = (gap > 0) == won
+    table = []
+    for start in np.arange(0.0, 0.6, 0.05):
+        near = (np.abs(gap) >= start) & (np.abs(gap) < start + 0.05)
+        table.append({"gap": round(float(start), 2), "pairs": int(near.sum()), "correct": round(float(correct[near].mean()), 3)})
+    # The browser and the training code can differ by up to about 0.05, so the line never goes below that.
+    line = next(row["gap"] for row in table if row["gap"] >= 0.05 and row["correct"] >= target)
+    return line, table
 
 
 def main():
@@ -65,12 +92,15 @@ def main():
             }
         report[name] = r
 
+    line, table = clear_gap(x, d, train)
+    report["too_close_to_call"] = {"clear_gap": line, "out_of_fold_training_pairs": table}
+
     MODELS.mkdir(exist_ok=True)
     RESULTS.mkdir(parents=True, exist_ok=True)
     export = {
         "purpose": "Ranks wordings of one appeal by likely clicks. It does not predict donations.",
         "language": "en", "embedding": "Xenova/all-MiniLM-L6-v2@751bff37 quantized, mean pooled, unit length",
-        "max_tokens": MAX_TOKENS, "style_names": STYLE_NAMES, "style_mean": mean.round(8).tolist(),
+        "max_tokens": MAX_TOKENS, "clear_gap": line, "style_names": STYLE_NAMES, "style_mean": mean.round(8).tolist(),
         "style_sd": sd.round(8).tolist(), "embedding_weights": coef[:384].round(8).tolist(),
         "style_weights": (coef[384:] * STYLE_SCALE).round(8).tolist(),
         "style_only_weights": style_coef.round(8).tolist(), "lexicon": lexicon,
