@@ -6,7 +6,7 @@ Entry for the Kaggle hackathon [PetFinder.my - AI Fur Good](https://www.kaggle.c
 
 ## Status
 
-The app works locally from start to finish and isn't hosted yet. Every animal, person and payment in it is made up. Results are in [docs/RESULTS.md](docs/RESULTS.md), and the scope is in [docs/SPEC.md](docs/SPEC.md).
+The demo is live at [steadypaw-2d2.pages.dev](https://steadypaw-2d2.pages.dev). Every animal, person and payment in it is made up. Results are in [docs/RESULTS.md](docs/RESULTS.md), and the scope is in [docs/SPEC.md](docs/SPEC.md).
 
 ## Run the app
 
