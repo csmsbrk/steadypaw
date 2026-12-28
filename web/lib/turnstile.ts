@@ -30,14 +30,22 @@ export async function botCheck(): Promise<string | undefined> {
   const turnstile = await load();
   const box = document.createElement("div");
   box.className = "bot-check";
+  const note = document.createElement("p");
+  note.setAttribute("role", "status");
+  const widget = document.createElement("div");
+  box.append(note, widget);
   document.body.append(box);
   let id: string | undefined;
   try {
     return await new Promise<string>((resolve, reject) => {
-      id = turnstile.render(box, {
+      id = turnstile.render(widget, {
         sitekey,
         action: "demo-sign-in",
         appearance: "interaction-only",
+        "before-interactive-callback": () => {
+          box.classList.add("shown");
+          note.textContent = "One quick check before your demo starts";
+        },
         callback: resolve,
         "error-callback": () => {
           reject(new Error("The bot check didn't work. Try again, or open the site in another browser."));
