@@ -58,6 +58,6 @@ Animals, Crowdfunding (both are on the competition page). If the picker offers t
 - [ ] Notebook run on Kaggle and public
 - [ ] Repository public
 - [ ] Video on YouTube
-- [ ] Writeup, up to 1,500 words, covering: who pays and how money reaches rescuers, what is simulated, how the models were tested, and cost per 1,000 users against expected funds
+- [ ] Writeup ([draft](WRITEUP.md)), up to 1,500 words, with every TODO filled in, covering: who pays and how money reaches rescuers, what is simulated, how the models were tested, and cost per 1,000 users against expected funds
 - [ ] Live demo checked on a real phone
 - [ ] Submitted before 28 February 2027, 11:59 PM UTC
