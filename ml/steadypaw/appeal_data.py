@@ -1,15 +1,15 @@
 """Clean headline experiments: same test, same image, different wording."""
 
 import html
+import io
 import re
-import zipfile
 
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2
 
 from .groups import linked_groups
-from .paths import DATA
+from .paths import upworthy
 
 # The archive's authors say randomisation was faulty in this window and advise against using it.
 FAULTY_FROM, FAULTY_UNTIL = "2013-06-25", "2014-01-11"
@@ -21,12 +21,11 @@ def clean_text(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
-def read_archive(path=DATA / "upworthy" / "upworthy.zip"):
-    parts = []
-    with zipfile.ZipFile(path) as z:
-        for name in ("confirmatory", "exploratory", "holdout"):
-            with z.open(f"upworthy-archive-{name}-packages-03.12.2020.csv") as f:
-                parts.append(pd.read_csv(f, usecols=COLUMNS, low_memory=False).assign(set=name))
+def read_archive():
+    files, parts = upworthy(), []
+    for name in ("confirmatory", "exploratory", "holdout"):
+        content = io.BytesIO(files.read(f"upworthy-archive-{name}-packages-03.12.2020.csv"))
+        parts.append(pd.read_csv(content, usecols=COLUMNS, low_memory=False).assign(set=name))
     return pd.concat(parts, ignore_index=True)
 
 

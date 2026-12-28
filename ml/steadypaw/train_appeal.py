@@ -4,7 +4,6 @@ The settings (embeddings plus style, alpha 3) were chosen on the exploratory set
 """
 
 import json
-import zipfile
 
 import numpy as np
 from sklearn.linear_model import Ridge
@@ -13,7 +12,7 @@ from . import appeal_data
 from .appeal_features import MAX_TOKENS, STYLE_NAMES, Embedder, read_lexicon, style
 from .evaluate import appeal_report, clear_pairs, interval
 from .groups import group_folds
-from .paths import DATA, MODELS, RESULTS
+from .paths import MODELS, RESULTS, upworthy
 
 ALPHA = 3.0
 STYLE_SCALE = 0.1  # keeps the 21 style numbers from being penalised far less than the 384 embedding numbers
@@ -56,8 +55,7 @@ def clear_gap(x, d, rows, target=2 / 3):
 
 def main():
     d = appeal_data.load()
-    with zipfile.ZipFile(DATA / "upworthy" / "upworthy.zip") as z:
-        lexicon = read_lexicon(z.read("vader_lexicon.txt").decode())
+    lexicon = read_lexicon(upworthy().read("vader_lexicon.txt").decode())
     texts = d.headline.unique()
     print(f"{len(d):,} headlines, {len(texts):,} different. Embedding one at a time...")
     embedder = Embedder()

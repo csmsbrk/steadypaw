@@ -68,13 +68,19 @@ cd ml && ../.venv/bin/python -m steadypaw.train_longwait
 .venv/bin/python ml/scripts/make_model_migration.py
 ```
 
-The last command writes the long-wait model into a database migration. The download is about 3.2 GB, mostly photos, which are used only to find duplicates.
+The Kaggle notebook is built from the same modules:
+
+```bash
+.venv/bin/python ml/scripts/make_notebook.py
+```
+
+`make_model_migration.py` writes the long-wait model into a database migration. The download is about 3.2 GB, mostly photos, which are used only to find duplicates.
 
 ## Credits
 
 - Pet data: PetFinder.my, through the Kaggle competition. It is not redistributed here.
 - Headline tests: Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole, 2021), CC BY 4.0.
-- Language model: all-MiniLM-L6-v2, Apache 2.0.
+- Language model: all-MiniLM-L6-v2, Apache 2.0. An unmodified copy is in [models/minilm](models/minilm).
 - Word sentiment list: VADER (C.J. Hutto), MIT.
 
 Code is licensed under [Apache 2.0](LICENSE).
