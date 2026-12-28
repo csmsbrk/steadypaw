@@ -28,7 +28,7 @@ Upload in this order. The animals, people and payments shown are made up.
 
 | File | Caption |
 |---|---|
-| Video | Made (2:30, opens with the ad), not uploaded yet. See below. |
+| Video | Made (2:30, opens with the ad, music and no voice), not uploaded yet. See below. |
 | `01-fund.png` | The fund. Each dot is one day Bruno has waited. |
 | `02-coach.png` | The appeal coach ranks opening lines by likely clicks. It doesn't predict donations. |
 | `03-review.png` | Animals likely to wait longest come first. A person approves every payment. |
@@ -48,7 +48,7 @@ SteadyPaw is a monthly care fund for the rescue animals likely to wait longest, 
 
 Try it: https://steadypaw-2d2.pages.dev
 
-The animals, people and payments are made up. The coach ranks by likely clicks, not donations. Data: PetFinder.my starter data and the Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole, 2021, CC BY 4.0). AI voiceover made with Kokoro. Original music.
+The animals, people and payments are made up. The coach ranks by likely clicks, not donations. Data: PetFinder.my starter data and the Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole, 2021, CC BY 4.0). Original music.
 
 **Captions:** upload [captions.srt](captions.srt) as English. For the 42-second ad on its own, use [captions-ad.srt](captions-ad.srt).
 

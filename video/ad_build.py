@@ -1,5 +1,5 @@
 """Compose the music, mix it under the voice, and make two videos: the ad alone, and the ad leading into the walkthrough.
-Usage: ad_build.py <work folder>. Needs frames/ from ad.mjs, and screen.mkv and times.json from record.mjs."""
+Usage: ad_build.py <work folder> [silent]. With "silent" there is music but no voice, as the words are on screen. Needs frames/ from ad.mjs, and screen.mkv and times.json from record.mjs."""
 import json, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -9,6 +9,7 @@ here, work, R = Path(__file__).parent, Path(sys.argv[1]), 48000
 rng = np.random.default_rng(7)
 ad, demo = (json.loads((work / f).read_text()) for f in ("ad-times.json", "times.json"))
 words = lambda f: {k: c for k, c, _ in json.loads((here / f).read_text())}
+END = "-music" if "silent" in sys.argv else ""
 FADE, START = 0.6, 15.35  # the walkthrough skips its own opening, which the ad replaces
 BEAT = 60 / 84
 
@@ -73,6 +74,8 @@ def music(total, lift, bed=None):
     out[-int(0.8 * R):] *= np.linspace(1, 0, int(0.8 * R))[:, None]
     return out / abs(out).max()
 
+SILENT = "silent" in sys.argv
+
 def mix(name, total, lines, lift, bed=None):
     voice, talk, captions = np.zeros(int(total * R)), np.zeros(int(total * R)), []
     stamp = lambda t: "%02d:%02d:%02d,%03d" % (t // 3600, t // 60 % 60, t % 60, t * 1000 % 1000)
@@ -81,6 +84,7 @@ def mix(name, total, lines, lift, bed=None):
         first = int(at * R); a = a[: len(voice) - first]
         voice[first:first + len(a)] += a / np.sqrt((a ** 2).mean()) * 0.1; talk[max(0, first - R // 6):first + len(a) + R // 8] = 1
         captions.append(f"{i}\n{stamp(at)} --> {stamp(at + len(a) / R)}\n{words_}\n")
+    if SILENT: voice[:] = 0; talk[:] = 0
     k = R // 4; talk = np.cumsum(np.pad(talk, (k, 0))); talk = (talk[k:] - talk[:-k]) / k
     under = music(total, lift, bed) * (0.55 - 0.33 * talk)[:, None]
     both = under + voice[:, None]
@@ -95,14 +99,16 @@ D = [(at + 0.2 + shift, work / "audio" / f"{k}.wav", demo_words[k]) for k, at in
 total = demo["finish"] + shift
 with ThreadPoolExecutor() as pool:
     list(pool.map(lambda a: mix(*a), [("steadypaw-ad", ad["finish"], A, lift), ("steadypaw-video", total, A + D, lift, ad["finish"] - 1)]))
+# With no voice, the end card must not say "AI voiceover".
+COVER = f",drawbox=x=1219:y=590:w=200:h=65:color=0xf3f8fc:t=fill:enable='gte(t,{dict(demo['times'])['end'] - START:.2f})'" if SILENT else ""
 probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", work / "screen.mkv"], capture_output=True, text=True, check=True)
 lead = float(probe.stdout) - demo["finish"]
 frames = ["-framerate", "30", "-i", work / "frames" / "%05d.jpg"]
 finish = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart"]
 ff = ["ffmpeg", "-y", "-loglevel", "error"]
-jobs = [subprocess.Popen(ff + frames + ["-i", work / "steadypaw-ad.wav", "-vf", "scale=out_range=tv,format=yuv420p"] + finish + [work / "steadypaw-ad.mp4"]),
+jobs = [subprocess.Popen(ff + frames + ["-i", work / "steadypaw-ad.wav", "-vf", "scale=out_range=tv,format=yuv420p"] + finish + [work / f"steadypaw-ad{END}.mp4"]),
   subprocess.Popen(ff + frames + ["-ss", f"{lead + START:.3f}", "-i", work / "screen.mkv", "-i", work / "steadypaw-video.wav", "-filter_complex",
-    f"[0:v]scale=out_range=tv,format=yuv420p,fps=30,settb=1/30,setsar=1[a];[1:v]scale=1920:1080,format=yuv420p,fps=30,settb=1/30,setsar=1[b];[a][b]xfade=duration={FADE}:offset={ad['finish'] - FADE:.3f}[v]",
-    "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}"] + finish + [work / "steadypaw-video.mp4"])]
+    f"[0:v]scale=out_range=tv,format=yuv420p,fps=30,settb=1/30,setsar=1[a];[1:v]scale=1920:1080,format=yuv420p,fps=30,settb=1/30,setsar=1{COVER}[b];[a][b]xfade=duration={FADE}:offset={ad['finish'] - FADE:.3f}[v]",
+    "-map", "[v]", "-map", "2:a", "-t", f"{total:.3f}"] + finish + [work / f"steadypaw-video{END}.mp4"])]
 assert not any(j.wait() for j in jobs)
 print("ad", round(ad["finish"], 1), "full", round(total, 1))

@@ -54,8 +54,8 @@ const CAST = [["Hitam", true, 1, 0], ["Milo", false, 2, 7], ["Luna", true, 7, 0,
     el.innerHTML = pet(...c); $("cast").append(el); return el; });
 const text = (html, top, cls = "", css = "") => { const el = document.createElement("div"); el.className = `line ${cls}`; el.style.cssText = `position:absolute;top:${top}px;${css}`;
   el.innerHTML = html.split(" ").map((w) => `<span style="display:inline-block">${w}</span>`).join(" "); $("lines").append(el); return el; };
-const L = { a1: text("This is Bruno.", 420, "", "font-size:150px"), a3a: text("402 dinners.", 120), a3b: text("One broken leg.", 250), a3c: text("And still no family.", 380),
-  a4: text("Most individual rescuers pay for care themselves.", 130), a5: text("What if a lot of us gave a little?", 130),
+const L = { a2: text("waiting for a home", 385), a1: text("This is Bruno.", 420, "", "font-size:150px"), a3a: text("402 dinners.", 120), a3b: text("One broken leg.", 250), a3c: text("And still no family.", 380),
+  a4: text("Most individual rescuers pay for care themselves.", 130), a5: text("What if a lot of us gave a little, every month?", 130),
   a7: text("One shared fund for the animals likely to wait longest", 330, "ink", "left:110px;width:640px;font-size:88px"),
   a8a: text("Real bills.", 330, "ink", "left:110px;width:640px;font-size:88px"), a8b: text("Checked by a person.", 445, "ink", "left:110px;width:640px;font-size:88px"), a8c: text("Every ringgit on the record.", 650, "ink", "left:110px;width:640px;font-size:88px"),
   a9: text("Some animals just need us to stay a little longer.", 110, "ink", "left:260px;width:1400px;text-align:center;font-size:120px") };
@@ -109,7 +109,7 @@ window.render = (t, T) => {
   const name = out((t - s("a6") - .35) / .7);
   $("wordmark").style.clipPath = `inset(-20% ${(1 - name) * 100}% -20% 0)`; $("wordmark").style.opacity = fall; $("wordmark").style.transform = `translate(${(1 - name) * -60}px, ${-(1 - fall) * 200}px)`;
   // words
-  say(L.a1, t, s("a1"), s("a2") - .4); ["a3a", "a3b", "a3c"].forEach((k) => say(L[k], t, s(k), s("a4") - .4));
+  say(L.a1, t, s("a1"), s("a2") - .4); say(L.a2, t, s("a2") + .5, s("a3a") - .4); ["a3a", "a3b", "a3c"].forEach((k) => say(L[k], t, s(k), s("a4") - .4));
   say(L.a4, t, s("a4"), s("a5") - .4); say(L.a5, t, s("a5"), turn - .1); say(L.a7, t, s("a7") - .1, s("a8a") - .4);
   ["a8a", "a8b", "a8c"].forEach((k) => say(L[k], t, s(k), goldAt - .05)); say(L.a9, t, s("a9"), s("a10") - .5);
   // the app: real screens, turning slowly
