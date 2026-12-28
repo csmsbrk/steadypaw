@@ -1,0 +1,79 @@
+1
+00:00:00,202 --> 00:00:04,639
+Bruno has waited 402 days for a home. Each dot is one day.
+
+2
+00:00:05,095 --> 00:00:07,676
+Rescuers often pay for all that care themselves.
+
+3
+00:00:08,125 --> 00:00:15,208
+SteadyPaw is a monthly care fund for the animals likely to wait longest, with a coach that helps rescuers write better appeals.
+
+4
+00:00:15,657 --> 00:00:19,411
+The animals, people and payments here are made up. No money moves.
+
+5
+00:00:19,857 --> 00:00:24,017
+Here's a rescuer asking for help for Biscuit. They write two opening lines.
+
+6
+00:00:26,259 --> 00:00:30,654
+The coach ranks them right here in the browser. The second line is the clearer winner.
+
+7
+00:00:31,102 --> 00:00:38,399
+It learned from randomised headline tests. On headlines it had never seen, it picked the clear winner 73% of the time.
+
+8
+00:00:38,858 --> 00:00:43,978
+It ranks by likely clicks, not donations. When two lines are too close to call, it says so.
+
+9
+00:00:44,430 --> 00:00:47,566
+The rescuer confirms every word is true, and publishes.
+
+10
+00:00:50,106 --> 00:00:52,879
+Then they claim a real cost, with a photo of the bill.
+
+11
+00:00:57,982 --> 00:01:02,867
+Next, the operator, such as a shelter. Animals likely to wait longest come first.
+
+12
+00:01:03,325 --> 00:01:12,925
+In tests on PetFinder.my listings, 64% of the model's top 10% really did wait over 100 days. Oldest first got 37%.
+
+13
+00:01:13,382 --> 00:01:20,230
+The model never sees photo counts. Animals with no photos wait longest, so using that would reward worse listings.
+
+14
+00:01:20,685 --> 00:01:26,082
+A receipt that looks like an earlier one gets flagged. And nothing is paid until a person approves it.
+
+15
+00:01:26,537 --> 00:01:30,419
+Now the supporter. They choose an amount, and see the fee before they give.
+
+16
+00:01:30,869 --> 00:01:36,543
+Paying every three months, instead of monthly, cuts the fee from 10.6% to 5.1%.
+
+17
+00:01:36,990 --> 00:01:40,147
+The gift, the fee and the payment for care all show in the ledger.
+
+18
+00:01:42,690 --> 00:01:48,812
+Both models run without a model server, so there's no inference bill. On free plans, hosting costs nothing.
+
+19
+00:01:49,264 --> 00:01:58,757
+If 1% of 1,000 monthly users give RM15, that leaves about RM134 a month for care. That's an assumption, not a forecast.
+
+20
+00:01:59,212 --> 00:02:03,841
+SteadyPaw: steady care for the animals likely to wait longest. Thanks for watching.

@@ -28,7 +28,7 @@ Upload in this order. The animals, people and payments shown are made up.
 
 | File | Caption |
 |---|---|
-| Video | Not made yet. YouTube, 3 minutes or less. |
+| Video | Made (2:05), not uploaded yet. See below. |
 | `01-fund.png` | The fund. Each dot is one day Bruno has waited. |
 | `02-coach.png` | The appeal coach ranks opening lines by likely clicks. It doesn't predict donations. |
 | `03-review.png` | Animals likely to wait longest come first. A person approves every payment. |
@@ -37,6 +37,20 @@ Upload in this order. The animals, people and payments shown are made up.
 | `05-animal.png` | Gifts go into a shared fund, not to one animal. |
 | `07-coach-results.png` | On unseen headline tests with a clear winner, the coach picked the better one 73% of the time. |
 | `08-wait-results.png` | 64% of the animals the model ranked highest really did wait over 100 days. |
+
+## Video (YouTube)
+
+**Title:** SteadyPaw: Monthly Care for Long-Waiting Rescue Animals
+
+**Description:**
+
+SteadyPaw is a monthly care fund for the rescue animals likely to wait longest, with a coach that helps rescuers write better appeals. An entry in the PetFinder.my AI Fur Good hackathon on Kaggle. It isn't an official PetFinder.my service.
+
+Try it: https://steadypaw-2d2.pages.dev
+
+The animals, people and payments are made up. The coach ranks by likely clicks, not donations. Data: PetFinder.my starter data and the Upworthy Research Archive (Matias, Munger, Le Quere and Ebersole, 2021, CC BY 4.0). AI voiceover made with Kokoro.
+
+**Captions:** upload [captions.srt](captions.srt) as English.
 
 ## Content
 

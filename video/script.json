@@ -1,0 +1,22 @@
+[
+ ["open1", "Bruno has waited 402 days for a home. Each dot is one day.", "Bruno has waited four hundred and two days for a home. Each dot is one day."],
+ ["open2", "Rescuers often pay for all that care themselves.", ""],
+ ["open3", "SteadyPaw is a monthly care fund for the animals likely to wait longest, with a coach that helps rescuers write better appeals.", "Steady Paw is a monthly care fund for the animals likely to wait longest, with a coach that helps rescuers write better appeals."],
+ ["open4", "The animals, people and payments here are made up. No money moves.", ""],
+ ["coach1", "Here's a rescuer asking for help for Biscuit. They write two opening lines.", ""],
+ ["coach2", "The coach ranks them right here in the browser. The second line is the clearer winner.", ""],
+ ["coach3", "It learned from randomised headline tests. On headlines it had never seen, it picked the clear winner 73% of the time.", "It learned from randomised headline tests. On headlines it had never seen, it picked the clear winner seventy three percent of the time."],
+ ["coach4", "It ranks by likely clicks, not donations. When two lines are too close to call, it says so.", ""],
+ ["claim1", "The rescuer confirms every word is true, and publishes.", ""],
+ ["claim2", "Then they claim a real cost, with a photo of the bill.", ""],
+ ["review1", "Next, the operator, such as a shelter. Animals likely to wait longest come first.", ""],
+ ["review2", "In tests on PetFinder.my listings, 64% of the model's top 10% really did wait over 100 days. Oldest first got 37%.", "In tests on Pet Finder dot M Y listings, sixty four percent of the model's top ten percent really did wait over a hundred days. Oldest first got thirty seven."],
+ ["review3", "The model never sees photo counts. Animals with no photos wait longest, so using that would reward worse listings.", ""],
+ ["review4", "A receipt that looks like an earlier one gets flagged. And nothing is paid until a person approves it.", ""],
+ ["give1", "Now the supporter. They choose an amount, and see the fee before they give.", ""],
+ ["give2", "Paying every three months, instead of monthly, cuts the fee from 10.6% to 5.1%.", "Paying every three months, instead of monthly, cuts the fee from ten point six percent to five point one."],
+ ["give3", "The gift, the fee and the payment for care all show in the ledger.", ""],
+ ["cost1", "Both models run without a model server, so there's no inference bill. On free plans, hosting costs nothing.", ""],
+ ["cost2", "If 1% of 1,000 monthly users give RM15, that leaves about RM134 a month for care. That's an assumption, not a forecast.", "If one percent of a thousand monthly users give fifteen ringgit, that leaves about a hundred and thirty four ringgit a month for care. That's an assumption, not a forecast."],
+ ["end", "SteadyPaw: steady care for the animals likely to wait longest. Thanks for watching.", "Steady Paw. Steady care for the animals likely to wait longest. Thanks for watching."]
+]
