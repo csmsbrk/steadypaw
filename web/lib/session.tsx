@@ -32,7 +32,13 @@ async function start() {
     const { error } = await db.auth.signInAnonymously();
     if (error) throw error;
   };
-  if (!data.session) await signIn();
+  if (data.session) {
+    // A returning visitor already has a demo, so one trip to the server is enough.
+    const mine = await db.from("members").select("fund_id, role, funds!inner(is_demo)").eq("funds.is_demo", true).limit(1);
+    if (mine.data?.[0]) return { db, fund: mine.data[0].fund_id, role: mine.data[0].role };
+  } else {
+    await signIn();
+  }
   let fund = await db.rpc("start_demo");
   if (fund.error && data.session) {
     // The saved visitor was cleared after 30 days. Start again as a new one.
@@ -41,9 +47,7 @@ async function start() {
     fund = await db.rpc("start_demo");
   }
   if (fund.error) throw fund.error;
-  const member = await db.from("members").select("role").eq("fund_id", fund.data).single();
-  if (member.error) throw member.error;
-  return { db, fund: fund.data, role: member.data.role };
+  return { db, fund: fund.data, role: "supporter" as Role }; // every new demo starts as a supporter
 }
 
 export function SessionProvider({ children }: { children: ReactNode }) {

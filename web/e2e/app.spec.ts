@@ -118,6 +118,18 @@ test("a rescuer adds an animal, and other roles' screens stay closed", async ({ 
   await expect(page.getByRole("heading", { name: "Teh Tarik" })).toBeVisible();
 });
 
+test("a returning visitor keeps their demo and role", async ({ page }) => {
+  await page.goto("/");
+  await view(page, "Rescuer");
+  await expect(page.getByRole("heading", { name: "Your animals" })).toBeVisible();
+  let demos = 0;
+  page.on("request", (r) => { if (r.url().includes("start_demo")) demos++; });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Your animals" })).toBeVisible();
+  await expect(page.getByLabel("View as")).toHaveValue("rescuer");
+  expect(demos).toBe(0);
+});
+
 test("the site says so when the server can't be reached", async ({ page }) => {
   await page.route(/\/(auth|rest)\/v1\//, (r) => r.abort());
   await page.goto("/");

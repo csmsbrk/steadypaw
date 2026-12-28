@@ -27,7 +27,7 @@ Donor recommendations, photo scoring as a feature, a general campaign marketplac
 
 ## Not built yet
 
-- Hosting, and sign-in for real people (the demo signs visitors in anonymously)
+- Hosting for the website (the demo database is on Supabase, in Singapore), and sign-in for real people
 - Repeat charges: a regular gift records its first payment and the next date only
 - A bot check on demo sign-in, and entering a correction from the operator screen
 - The friends test
