@@ -1,79 +1,123 @@
 1
-00:00:00,202 --> 00:00:04,639
-Bruno has waited 402 days for a home. Each dot is one day.
+00:00:01,100 --> 00:00:02,380
+This is Bruno.
 
 2
-00:00:05,095 --> 00:00:07,676
-Rescuers often pay for all that care themselves.
+00:00:02,930 --> 00:00:06,151
+He's been waiting for a home for 402 days.
 
 3
-00:00:08,125 --> 00:00:15,208
-SteadyPaw is a monthly care fund for the animals likely to wait longest, with a coach that helps rescuers write better appeals.
+00:00:06,950 --> 00:00:08,742
+402 dinners.
 
 4
-00:00:15,657 --> 00:00:19,411
-The animals, people and payments here are made up. No money moves.
+00:00:08,890 --> 00:00:10,319
+One broken leg.
 
 5
-00:00:19,857 --> 00:00:24,017
-Here's a rescuer asking for help for Biscuit. They write two opening lines.
+00:00:10,570 --> 00:00:12,042
+And still no family.
 
 6
-00:00:26,259 --> 00:00:30,654
-The coach ranks them right here in the browser. The second line is the clearer winner.
+00:00:12,840 --> 00:00:15,762
+Most individual rescuers pay for care themselves.
 
 7
-00:00:31,102 --> 00:00:38,399
-It learned from randomised headline tests. On headlines it had never seen, it picked the clear winner 73% of the time.
+00:00:16,460 --> 00:00:19,105
+But what if a lot of us gave a little, every month?
 
 8
-00:00:38,858 --> 00:00:43,978
-It ranks by likely clicks, not donations. When two lines are too close to call, it says so.
+00:00:20,210 --> 00:00:21,724
+This is SteadyPaw.
 
 9
-00:00:44,430 --> 00:00:47,566
-The rescuer confirms every word is true, and publishes.
+00:00:22,920 --> 00:00:26,376
+One shared fund, for the animals likely to wait longest.
 
 10
-00:00:50,106 --> 00:00:52,879
-Then they claim a real cost, with a photo of the bill.
+00:00:27,080 --> 00:00:28,232
+Real bills.
 
 11
-00:00:57,982 --> 00:01:02,867
-Next, the operator, such as a shelter. Animals likely to wait longest come first.
+00:00:28,380 --> 00:00:29,824
+Checked by a person.
 
 12
-00:01:03,325 --> 00:01:12,925
-In tests on PetFinder.my listings, 64% of the model's top 10% really did wait over 100 days. Oldest first got 37%.
+00:00:30,020 --> 00:00:31,876
+Every ringgit on the record.
 
 13
-00:01:13,382 --> 00:01:20,230
-The model never sees photo counts. Animals with no photos wait longest, so using that would reward worse listings.
+00:00:32,830 --> 00:00:35,774
+Because some animals just need us to stay a little longer.
 
 14
-00:01:20,685 --> 00:01:26,082
-A receipt that looks like an earlier one gets flagged. And nothing is paid until a person approves it.
+00:00:36,570 --> 00:00:39,102
+SteadyPaw. Steady care for the long wait.
 
 15
-00:01:26,537 --> 00:01:30,419
-Now the supporter. They choose an amount, and see the fee before they give.
+00:00:41,438 --> 00:00:45,193
+The animals, people and payments here are made up. No money moves.
 
 16
-00:01:30,869 --> 00:01:36,543
-Paying every three months, instead of monthly, cuts the fee from 10.6% to 5.1%.
+00:00:45,639 --> 00:00:49,799
+Here's a rescuer asking for help for Biscuit. They write two opening lines.
 
 17
-00:01:36,990 --> 00:01:40,147
-The gift, the fee and the payment for care all show in the ledger.
+00:00:51,786 --> 00:00:56,181
+The coach ranks them right here in the browser. The second line is the clearer winner.
 
 18
-00:01:42,690 --> 00:01:48,812
-Both models run without a model server, so there's no inference bill. On free plans, hosting costs nothing.
+00:00:56,627 --> 00:01:03,923
+It learned from randomised headline tests. On headlines it had never seen, it picked the clear winner 73% of the time.
 
 19
-00:01:49,264 --> 00:01:58,757
-If 1% of 1,000 monthly users give RM15, that leaves about RM134 a month for care. That's an assumption, not a forecast.
+00:01:04,382 --> 00:01:09,502
+It ranks by likely clicks, not donations. When two lines are too close to call, it says so.
 
 20
-00:01:59,212 --> 00:02:03,841
+00:01:09,955 --> 00:01:13,091
+The rescuer confirms every word is true, and publishes.
+
+21
+00:01:15,582 --> 00:01:18,355
+Then they claim a real cost, with a photo of the bill.
+
+22
+00:01:23,415 --> 00:01:28,300
+Next, the operator, such as a shelter. Animals likely to wait longest come first.
+
+23
+00:01:28,759 --> 00:01:38,359
+In tests on PetFinder.my listings, 64% of the model's top 10% really did wait over 100 days. Oldest first got 37%.
+
+24
+00:01:38,813 --> 00:01:45,661
+The model never sees photo counts. Animals with no photos wait longest, so using that would reward worse listings.
+
+25
+00:01:46,116 --> 00:01:51,513
+A receipt that looks like an earlier one gets flagged. And nothing is paid until a person approves it.
+
+26
+00:01:51,968 --> 00:01:55,851
+Now the supporter. They choose an amount, and see the fee before they give.
+
+27
+00:01:56,300 --> 00:02:01,975
+Paying every three months, instead of monthly, cuts the fee from 10.6% to 5.1%.
+
+28
+00:02:02,422 --> 00:02:05,579
+The gift, the fee and the payment for care all show in the ledger.
+
+29
+00:02:08,121 --> 00:02:14,244
+Both models run without a model server, so there's no inference bill. On free plans, hosting costs nothing.
+
+30
+00:02:14,695 --> 00:02:24,188
+If 1% of 1,000 monthly users give RM15, that leaves about RM134 a month for care. That's an assumption, not a forecast.
+
+31
+00:02:24,643 --> 00:02:29,272
 SteadyPaw: steady care for the animals likely to wait longest. Thanks for watching.

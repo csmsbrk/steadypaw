@@ -35,6 +35,7 @@ if (size.join() !== "1280,720") throw new Error(`The window is ${size}, not full
 
 const camera = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "x11grab", "-draw_mouse", "0", "-framerate", "30", "-video_size", "1920x1080", "-i", process.env.DISPLAY,
   "-c:v", "libx264", "-preset", "ultrafast", "-crf", "10", "-pix_fmt", "yuv444p", `${work}/screen.mkv`], { stdio: ["pipe", "inherit", "inherit"] });
+process.on("exit", () => camera.kill("SIGKILL")); // never leave a recorder behind if a step fails
 await page.waitForTimeout(1500);
 const began = Date.now();
 await page.evaluate(() => { document.body.style.background = "#14304e"; });
