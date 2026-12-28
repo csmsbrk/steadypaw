@@ -54,7 +54,7 @@ Animals, Crowdfunding (both are on the competition page). If the picker offers t
 
 ## Before submitting
 
-- [ ] Bot check switched on in Supabase (the website side is done)
+- [x] Bot check on the demo
 - [ ] Notebook run on Kaggle and public
 - [ ] Repository public
 - [ ] Video on YouTube
