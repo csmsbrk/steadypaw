@@ -1,0 +1,14 @@
+# Competition data must never be committed (rule 4b): no rows, photos, IDs or derived row-level files.
+/data/
+*.zip
+*.pkl
+*.npy
+*.npz
+__pycache__/
+.pytest_cache/
+.venv/
+.env*
+!.env.example
+node_modules/
+.next/
+out/

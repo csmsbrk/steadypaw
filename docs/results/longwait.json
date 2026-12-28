@@ -1,0 +1,175 @@
+{
+  "listings": 14993,
+  "groups": 5566,
+  "base_rate": 0.2799,
+  "base_rate_brier": 0.2016,
+  "models": {
+    "oldest first": {
+      "auc": 0.6431,
+      "auc_95": [
+        0.6246,
+        0.664
+      ],
+      "top_10_percent": 0.3684,
+      "top_10_percent_95": [
+        0.3394,
+        0.4043
+      ]
+    },
+    "logistic, animal facts": {
+      "auc": 0.7294,
+      "auc_95": [
+        0.7143,
+        0.746
+      ],
+      "top_10_percent": 0.6124,
+      "top_10_percent_95": [
+        0.5707,
+        0.6571
+      ],
+      "brier": 0.1739,
+      "calibration_error": 0.0152
+    },
+    "LightGBM, animal facts": {
+      "auc": 0.7379,
+      "auc_95": [
+        0.7226,
+        0.7531
+      ],
+      "top_10_percent": 0.6364,
+      "top_10_percent_95": [
+        0.5855,
+        0.675
+      ],
+      "brier": 0.1716,
+      "calibration_error": 0.0067
+    },
+    "LightGBM, every field": {
+      "auc": 0.774,
+      "auc_95": [
+        0.7544,
+        0.7978
+      ],
+      "top_10_percent": 0.6765,
+      "top_10_percent_95": [
+        0.648,
+        0.7079
+      ],
+      "brier": 0.1623,
+      "calibration_error": 0.0074
+    }
+  },
+  "differences": {
+    "logistic, animal facts minus oldest first": {
+      "auc": 0.0863,
+      "auc_95": [
+        0.0708,
+        0.1026
+      ],
+      "top_10_percent": 0.244,
+      "top_10_percent_95": [
+        0.1975,
+        0.2826
+      ]
+    },
+    "LightGBM, animal facts minus oldest first": {
+      "auc": 0.0947,
+      "auc_95": [
+        0.0782,
+        0.1129
+      ],
+      "top_10_percent": 0.268,
+      "top_10_percent_95": [
+        0.2157,
+        0.3056
+      ]
+    },
+    "LightGBM, animal facts minus logistic, animal facts": {
+      "auc": 0.0085,
+      "auc_95": [
+        0.0032,
+        0.0136
+      ],
+      "top_10_percent": 0.024,
+      "top_10_percent_95": [
+        0.001,
+        0.0433
+      ]
+    },
+    "LightGBM, every field minus LightGBM, animal facts": {
+      "auc": 0.0361,
+      "auc_95": [
+        0.0174,
+        0.0534
+      ],
+      "top_10_percent": 0.04,
+      "top_10_percent_95": [
+        0.0036,
+        0.0787
+      ]
+    }
+  },
+  "slices": {
+    "dogs": {
+      "listings": 8132,
+      "actual": 0.297,
+      "predicted": 0.304,
+      "auc": 0.75
+    },
+    "cats": {
+      "listings": 6861,
+      "actual": 0.26,
+      "predicted": 0.259,
+      "auc": 0.72
+    },
+    "under 3 months": {
+      "listings": 5986,
+      "actual": 0.167,
+      "predicted": 0.176,
+      "auc": 0.695
+    },
+    "3 to 12 months": {
+      "listings": 6225,
+      "actual": 0.336,
+      "predicted": 0.337,
+      "auc": 0.69
+    },
+    "over 12 months": {
+      "listings": 2782,
+      "actual": 0.398,
+      "predicted": 0.394,
+      "auc": 0.736
+    },
+    "rescuers with 1 listing": {
+      "listings": 3783,
+      "actual": 0.437,
+      "predicted": 0.321,
+      "auc": 0.69
+    },
+    "rescuers with 2 to 20": {
+      "listings": 6851,
+      "actual": 0.259,
+      "predicted": 0.279,
+      "auc": 0.73
+    },
+    "rescuers with over 20": {
+      "listings": 4359,
+      "actual": 0.177,
+      "predicted": 0.258,
+      "auc": 0.783
+    },
+    "injured": {
+      "listings": 515,
+      "actual": 0.359,
+      "predicted": 0.35,
+      "auc": 0.719
+    },
+    "no photo": {
+      "listings": 341,
+      "actual": 0.625,
+      "predicted": 0.291,
+      "auc": 0.683
+    }
+  },
+  "chosen": "LightGBM, animal facts"
+}

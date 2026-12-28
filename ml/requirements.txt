@@ -1,0 +1,10 @@
+ImageHash==5.0.3
+lightgbm==4.7.0
+numpy==2.5.5
+onnxruntime==1.32.0
+pandas==3.1.2
+pillow==13.0.0
+pytest==9.2.0
+scikit-learn==1.10.0
+scipy==1.18.1
+tokenizers==0.23.3

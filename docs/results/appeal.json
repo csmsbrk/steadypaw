@@ -1,0 +1,203 @@
+{
+  "holdout": {
+    "stories": 1743,
+    "groups": 2136,
+    "pairs": 17929,
+    "clear_pairs": 5140,
+    "scores": {
+      "most words": {
+        "clear_accuracy": 0.549,
+        "clear_accuracy_95": [
+          0.5305,
+          0.5673
+        ],
+        "all_pairs_accuracy": 0.5249,
+        "lift": 0.0281,
+        "lift_95": [
+          0.0156,
+          0.0405
+        ]
+      },
+      "style only": {
+        "clear_accuracy": 0.615,
+        "clear_accuracy_95": [
+          0.5965,
+          0.6328
+        ],
+        "all_pairs_accuracy": 0.5615,
+        "lift": 0.0471,
+        "lift_95": [
+          0.0348,
+          0.0595
+        ]
+      },
+      "embeddings and style": {
+        "clear_accuracy": 0.73,
+        "clear_accuracy_95": [
+          0.7148,
+          0.7448
+        ],
+        "all_pairs_accuracy": 0.6178,
+        "lift": 0.1133,
+        "lift_95": [
+          0.1005,
+          0.1255
+        ]
+      }
+    },
+    "embeddings and style minus most words": {
+      "clear_accuracy_95": [
+        0.1601,
+        0.202
+      ],
+      "lift_95": [
+        0.0695,
+        0.1011
+      ]
+    },
+    "embeddings and style minus style only": {
+      "clear_accuracy_95": [
+        0.0959,
+        0.134
+      ],
+      "lift_95": [
+        0.0508,
+        0.0812
+      ]
+    }
+  },
+  "holdout, animal headlines": {
+    "stories": 63,
+    "groups": 87,
+    "pairs": 802,
+    "clear_pairs": 221,
+    "scores": {
+      "most words": {
+        "clear_accuracy": 0.5973,
+        "clear_accuracy_95": [
+          0.5153,
+          0.671
+        ],
+        "all_pairs_accuracy": 0.5468,
+        "lift": 0.0521,
+        "lift_95": [
+          -0.0199,
+          0.1194
+        ]
+      },
+      "style only": {
+        "clear_accuracy": 0.5928,
+        "clear_accuracy_95": [
+          0.5195,
+          0.6744
+        ],
+        "all_pairs_accuracy": 0.5698,
+        "lift": 0.0509,
+        "lift_95": [
+          -0.0088,
+          0.1133
+        ]
+      },
+      "embeddings and style": {
+        "clear_accuracy": 0.7421,
+        "clear_accuracy_95": [
+          0.6818,
+          0.8014
+        ],
+        "all_pairs_accuracy": 0.6334,
+        "lift": 0.157,
+        "lift_95": [
+          0.097,
+          0.2186
+        ]
+      }
+    },
+    "embeddings and style minus most words": {
+      "clear_accuracy_95": [
+        0.0613,
+        0.239
+      ],
+      "lift_95": [
+        0.029,
+        0.1908
+      ]
+    },
+    "embeddings and style minus style only": {
+      "clear_accuracy_95": [
+        0.0636,
+        0.2326
+      ],
+      "lift_95": [
+        0.0408,
+        0.1794
+      ]
+    }
+  },
+  "holdout, giving or helping headlines": {
+    "stories": 226,
+    "groups": 251,
+    "pairs": 2412,
+    "clear_pairs": 666,
+    "scores": {
+      "most words": {
+        "clear_accuracy": 0.5285,
+        "clear_accuracy_95": [
+          0.4785,
+          0.5784
+        ],
+        "all_pairs_accuracy": 0.5004,
+        "lift": 0.0387,
+        "lift_95": [
+          -0.0061,
+          0.084
+        ]
+      },
+      "style only": {
+        "clear_accuracy": 0.6089,
+        "clear_accuracy_95": [
+          0.5596,
+          0.6578
+        ],
+        "all_pairs_accuracy": 0.5599,
+        "lift": 0.0576,
+        "lift_95": [
+          0.0123,
+          0.1017
+        ]
+      },
+      "embeddings and style": {
+        "clear_accuracy": 0.7508,
+        "clear_accuracy_95": [
+          0.7119,
+          0.7896
+        ],
+        "all_pairs_accuracy": 0.6206,
+        "lift": 0.1492,
+        "lift_95": [
+          0.1095,
+          0.1916
+        ]
+      }
+    },
+    "embeddings and style minus most words": {
+      "clear_accuracy_95": [
+        0.1598,
+        0.2811
+      ],
+      "lift_95": [
+        0.0577,
+        0.1672
+      ]
+    },
+    "embeddings and style minus style only": {
+      "clear_accuracy_95": [
+        0.0843,
+        0.1987
+      ],
+      "lift_95": [
+        0.0486,
+        0.1387
+      ]
+    }
+  }
+}
